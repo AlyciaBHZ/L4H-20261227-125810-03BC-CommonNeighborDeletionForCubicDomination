@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The isolates are distinct and have induced degree three in the dominating set. Finite handshaking makes the natural division by two exact. In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "clause": "common-neighbor-deletion",
+      "conclusion": "In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "definitions": "Induced degree counts adjacent vertices within the selected finset. The bipartite cut keeps precisely the edges between sides. In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "dependencies": "I followed the claims from page fourteen to Corollary 2 and Proposition 4 and checked the frozen definitions and the finite graph premises. In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "hypotheses": "The dominating set has size one more than half the order and the cut has exactly two isolated vertices in it. The other cut degrees equal one. In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "nonvacuity": "I checked minimum sets in graphs of orders eight, ten and twelve using the two branches separately. A separated ten-vertex example satisfies the exact frozen premises in Lean. In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "quantifiers": "The graph is finite and simple with all degrees exactly three, and the stated branch is quantified over any qualifying minimum set. In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "scope_and_credit": "This claim matches the corresponding branch of the fixed paper by Radić, Radić and Tepeh. In the common-neighbor branch with two cut isolates, deletion of a common neighbor yields exactly half the graph order and degree two at every remaining selected vertex. The cardinality is that of the full dominating set minus one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7f0683236790dff8ce229935d27fe1d6971fa69580075caeed33e7a249e04a0",
+  "repository": "lean4human/L4H-20261227-125810-03BC-CommonNeighborDeletionForCubicDomination",
+  "reviewer_operation": "site-review-luAXJh-lR8jS7KDcNtp1XRAhpv7-mxgeLw5kYap6KGE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the exact bilingual claims, the source and the Lean definitions. The assumptions impose a minimum set and all cut degrees. The branch condition and conclusion match the page fourteen paragraph. The cubic degree sum split by the cut fixes the induced degrees of the two isolates at three and those of the other vertices of the dominating set at two. A common neighbor has exactly the two isolates as its neighbors in the set. Deleting that neighbor lowers only those two degrees. Removing one vertex from the specified cardinality leaves half the graph order. I verified the exact target in Lean.",
+  "source_digest": "10cdef0f48b942b98690b43e3c2b36a9f57e2a7c7c231be04a32bb1f51dfb56e",
+  "target_id": "proposition"
+}
