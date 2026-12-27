@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "If $x$ and $y$ have a common neighbor in $G[D]$, then Proposition 4(i) again yields $c_{\\mathrm{ind}}(G)\\ge n/2$.",
+      "id": "common-neighbor-deletion",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ v, (limitedNeighbors G univ v).card = 3) →\n    ∀ (D : Finset (Fin n)) (x y : Fin n), isOneLimited G D →\n    (∀ E, isOneLimited G E → D.card ≤ E.card) → D.card = n / 2 + 1 →\n    x ∈ D → y ∈ D → x ≠ y →\n    (∀ v ∈ D, (limitedNeighbors G (univ \\ D) v).card =\n      if v = x ∨ v = y then 0 else 1) →\n    (∀ v ∉ D, (limitedNeighbors G D v).card = 1) →\n    (∃ z ∈ D, G.Adj x z ∧ G.Adj y z) →\n    ∃ z ∈ D, (D.erase z).card = n / 2 ∧\n      ∀ v ∈ D.erase z, (limitedNeighbors G (D.erase z) v).card = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ff0566e8307c1fab59381892ce647912fe8289e4",
+  "reading": {
+    "en": {
+      "contribution": "This exact positive branch gives a source-level construction instead of an isolated small example.",
+      "credit": "Radić, Radić, and Tepeh derive the cut-degree conditions in Theorem 1 and use induced-side degree counts in Corollary 2 and Proposition 4. Henning, Joos, Löwenstein, and Sasse posed the general half-order induced-cycle bound. The one-vertex deletion is the source construction.",
+      "motivation": "The checked statement records a source branch used to isolate the open case.",
+      "statement": "Let $G$ be a finite simple cubic graph of order $n$. Let $D$ be a minimum 1-limited dominating set of size $n/2+1$. This means each vertex outside $D$ has a neighbor in $D$, each vertex in $D$ has at most one neighbor outside it, and no smaller set has these properties. Assume the graph of edges between $D$ and its complement has precisely two isolated vertices $x,y$, both in $D$, and every other vertex has degree one. Assume $x$ and $y$ have a common neighbor in $D$. Then there exists $z\\in D$ for which $G[D\\setminus\\{z\\}]$ is 2-regular on $n/2$ vertices.",
+      "title": "One-vertex deletion for two cut isolates with a common neighbor"
+    },
+    "zh": {
+      "contribution": "把原文这一分支的准确假设和结论写成可由 Lean 核验的命题。",
+      "credit": "论证出自 Radić、Radić 和 Tepeh。一般诱导圈的半阶下界由 Henning 等人提出。",
+      "motivation": "内核核验可以记录用于定位开放情形的原文分支。",
+      "statement": "设 $G$ 是有 $n$ 个顶点的有限简单三次图。令 $D$ 是大小为 $n/2+1$ 的最小一有限支配集。即 $D$ 外每个顶点在 $D$ 中有邻点，$D$ 内每个顶点在 $D$ 外至多有一个邻点，且没有满足这两条的更小集合。假设只保留 $D$ 与其补集之间的边时，恰有两个孤立点 $x,y$，均在 $D$ 中，其余顶点的度均为一。若 $x,y$ 在 $D$ 中有共同邻点，则存在 $z\\in D$，使 $G[D\\setminus\\{z\\}]$ 是有 $n/2$ 个顶点的二正则图。",
+      "title": "两个割孤立点有共同邻点时的单点删除"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-125810-03BC-CommonNeighborDeletionForCubicDomination",
+  "review_scope": {
+    "boundary_cases": "All finite orders are quantified. Cubic graphs have even order by the degree-sum formula. The two specified vertices are distinct.",
+    "correspondence": {
+      "conclusion": "Let $G$ be a finite simple cubic graph of order $n$. Let $D$ be a minimum 1-limited dominating set of size $n/2+1$. This means each vertex outside $D$ has a neighbor in $D$, each vertex in $D$ has at most one neighbor outside it, and no smaller set has these properties. Assume the graph of edges between $D$ and its complement has precisely two isolated vertices $x,y$, both in $D$, and every other vertex has degree one. Assume $x$ and $y$ have a common neighbor in $D$. Then there exists $z\\in D$ for which $G[D\\setminus\\{z\\}]$ is 2-regular on $n/2$ vertices.",
+      "correspondence": "Membership, edge and degree conditions are stated directly on the finite vertex set. Counting neighbors inside the selected set gives the degree in the induced graph.",
+      "definitions": "The neighbor finset filters the selected part by adjacency. The one-limited condition is domination from the set plus at most one cross neighbor per selected vertex.",
+      "hypotheses": "Finite simple cubic graph and a minimum one-limited dominating set of half the order plus one. All nonisolated cut vertices have degree one.",
+      "reviewer": "site-review-luAXJh-lR8jS7KDcNtp1XRAhpv7-mxgeLw5kYap6KGE",
+      "scope": "The specific case at the stated locator. No connectivity assumption or restricted range is imposed.",
+      "source_statement": "If $x$ and $y$ have a common neighbor in $G[D]$, then Proposition 4(i) again yields $c_{\\mathrm{ind}}(G)\\ge n/2$."
+    },
+    "dependencies": "Mathlib finite sets and simple graphs. The source's cut-degree count is recorded as explicit hypotheses for this subcase.",
+    "domains": "Natural vertex order and finite simple graphs on Fin n, with finite sets of vertices.",
+    "nonvacuity": "The order-ten small-case enumeration in the research notes contains examples satisfying the separated hypotheses with minimum set size six.",
+    "preparer": "site-publication-ff0566e8307c1fab59381892ce647912fe8289e4",
+    "reviewer": "site-review-luAXJh-lR8jS7KDcNtp1XRAhpv7-mxgeLw5kYap6KGE",
+    "source_sha256": "10cdef0f48b942b98690b43e3c2b36a9f57e2a7c7c231be04a32bb1f51dfb56e",
+    "target_digest": "ee24788bea8eeca5ca0b6aa132c85e12c51e97a76288dd4b0193161a964d9464"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Goran Radić",
+      "Gordana Radić",
+      "Aleksandra Tepeh"
+    ],
+    "locator": "Section 4, page 14, two isolated cut vertices with a common neighbor",
+    "path": "README.md",
+    "prior_credit": "Radić, Radić, and Tepeh derive the cut-degree conditions in Theorem 1 and use induced-side degree counts in Corollary 2 and Proposition 4. Henning, Joos, Löwenstein, and Sasse posed the general half-order induced-cycle bound. The one-vertex deletion is the source construction.",
+    "revision": "ff0566e8307c1fab59381892ce647912fe8289e4",
+    "sha256": "10cdef0f48b942b98690b43e3c2b36a9f57e2a7c7c231be04a32bb1f51dfb56e"
+  },
+  "source_digest": "10cdef0f48b942b98690b43e3c2b36a9f57e2a7c7c231be04a32bb1f51dfb56e",
+  "sources": {
+    "README.md": {
+      "sha256": "10cdef0f48b942b98690b43e3c2b36a9f57e2a7c7c231be04a32bb1f51dfb56e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Data.Fintype.Fin\n\nopen Finset\n\nnoncomputable def limitedNeighbors {V : Type} (G : SimpleGraph V)\n    (S : Finset V) (v : V) : Finset V :=\n  open Classical in S.filter (G.Adj v)\n\ndef isOneLimited {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    (D : Finset V) : Prop :=\n  (∀ v ∉ D, (limitedNeighbors G D v).Nonempty) ∧\n    ∀ v ∈ D, (limitedNeighbors G (univ \\ D) v).card ≤ 1\n\ndef separatedZeroCutVertices {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    (D : Finset V) (x y : V) : Prop :=\n  x ∈ D ∧ y ∈ D ∧ x ≠ y ∧\n    (∀ v ∈ D, (limitedNeighbors G (univ \\ D) v).card =\n      if v = x ∨ v = y then 0 else 1) ∧\n    (∀ v ∉ D, (limitedNeighbors G D v).card = 1) ∧\n    ∀ z ∈ D, ¬ (G.Adj x z ∧ G.Adj y z)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ v, (limitedNeighbors G univ v).card = 3) →\n    ∀ (D : Finset (Fin n)) (x y : Fin n), isOneLimited G D →\n    (∀ E, isOneLimited G E → D.card ≤ E.card) → D.card = n / 2 + 1 →\n    x ∈ D → y ∈ D → x ≠ y →\n    (∀ v ∈ D, (limitedNeighbors G (univ \\ D) v).card =\n      if v = x ∨ v = y then 0 else 1) →\n    (∀ v ∉ D, (limitedNeighbors G D v).card = 1) →\n    (∃ z ∈ D, G.Adj x z ∧ G.Adj y z) →\n    ∃ z ∈ D, (D.erase z).card = n / 2 ∧\n      ∀ v ∈ D.erase z, (limitedNeighbors G (D.erase z) v).card = 2\n",
+    "state": "preparing",
+    "target_digest": "ee24788bea8eeca5ca0b6aa132c85e12c51e97a76288dd4b0193161a964d9464"
+  },
+  "target_id": "proposition"
+}
